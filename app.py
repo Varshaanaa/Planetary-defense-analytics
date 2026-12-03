@@ -29,7 +29,7 @@ df_in['per_y'] = np.log1p(df_in['per_y'])
 st.subheader("1. Hazard Status (PHA)")  # Section heading for Case 1
 
 # Fill missing values (imputer) and standardize numbers (scaler) for the classifier
-X1 = pd.DataFrame(data['clf_scaler'].transform(data['clf_imputer'].transform(df_in[data['clf_features']])), columns=data['clf_features'])
+X1 = pd.DataFrame(data['clf_scaler'].transform(df_in[data['clf_features']]), columns=data['clf_features'])
 
 # Predict 1 (Hazardous) or 0 (Safe) using the trained classification model
 pred1 = data['clf_model'].predict(X1)[0]
@@ -46,7 +46,7 @@ st.pyplot(fig1)                         # Render the SHAP plot in Streamlit
 st.subheader("2. Predicted Diameter")   # Section heading for Case 2
 
 # Impute and scale the user inputs for the regression model
-X2 = pd.DataFrame(data['reg_scaler'].transform(data['reg_imputer'].transform(df_in[data['reg_features']])), columns=data['reg_features'])
+X2 = pd.DataFrame(data['reg_scaler'].transform(df_in[data['reg_features']]), columns=data['reg_features'])
 
 # Predict log-diameter and reverse the log using expm1 to get actual kilometers
 pred2 = np.expm1(data['reg_model'].predict(X2)[0])
