@@ -39,7 +39,7 @@ st.write("Hazardous:" if pred1 == 1 else "Safe:")
 
 # Create a blank chart canvas and draw the SHAP waterfall plot for Case 1
 fig1, _ = plt.subplots()
-shap.plots.waterfall(shap.TreeExplainer(data['clf_model'])(X1)[0], show=False)
+shap.plots.waterfall(shap.Explainer(data['clf_model'].predict, X1)(X1)[0], show=False)
 st.pyplot(fig1)                         # Render the SHAP plot in Streamlit
 
 # --- CASE 2: REGRESSION (ESTIMATED DIAMETER IN KM) ---
@@ -56,7 +56,7 @@ st.write(f"Diameter: {pred2:.2f} km")
 
 # Create a blank chart canvas and draw the SHAP waterfall plot for Case 2
 fig2, _ = plt.subplots()
-shap.plots.waterfall(shap.TreeExplainer(data['reg_model'])(X2)[0], show=False)
+shap.plots.waterfall(shap.Explainer(data['reg_model'].predict, X2)(X2)[0], show=False)
 st.pyplot(fig2)                         # Render the SHAP plot in Streamlit
 
 # --- CASE 3: CLUSTERING (ORBITAL GROUPING) ---
